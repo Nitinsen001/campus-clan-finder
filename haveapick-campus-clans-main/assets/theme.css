@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --canvas: #111113;
+  --surface: #1c1c1e;
+  --elevated: #262629;
+  --ink: #111113;
+  --text: #f7f7f5;
+  --muted: #b8b8bd;
+  --line: #343438;
+  --brand: #dcd3c4;
+}
+
+html, body, [class*="css"], [data-testid="stApp"] {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text);
+}
+
+.stApp { background: var(--canvas); }
+header[data-testid="stHeader"] { display: none; }
+#MainMenu, footer, [data-testid="stHeaderActionElements"] { visibility: hidden; }
+.block-container { max-width: 1100px; padding-top: 2rem; padding-bottom: 3rem; }
+h1, h2, h3, h4 { font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; color: var(--text); letter-spacing: -0.035em; }
+h1 a, h2 a, h3 a, h4 a { display: none; }
+p, label, [data-testid="stMarkdownContainer"] { color: var(--text); }
+
+.main-header {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 0 2rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--canvas);
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.brand-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+.brand-lockup { display: flex; align-items: center; gap: .65rem; min-width: 0; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px; background: var(--brand); color: var(--ink); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 1.2rem; }
+.brand-mark img { width: 27px; height: 27px; display: block; }
+.brand-name { color: var(--text); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: -.035em; }
+.brand-divider { width: 1px; height: 18px; background: #606063; margin: 0 .15rem; }
+.brand-project { color: var(--muted); font-size: .8rem; font-weight: 600; }
+.nav-link { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 999px; text-decoration: none !important; font-weight: 700; white-space: nowrap; }
+.nav-link { padding: .65rem .95rem; color: var(--ink) !important; background: var(--brand); font-size: .8rem; }
+.nav-link:hover { background: #eee8de; }
+.hero-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 2rem; align-items: center; }
+.hero-art { display: block; width: 100%; height: auto; aspect-ratio: 1672 / 941; object-fit: cover; border-radius: 16px; }
+.header-kicker { color: var(--brand); font-size: .8rem; font-weight: 700; margin-bottom: .65rem; }
+.main-header h1 { color: var(--text); font-size: clamp(2.2rem, 5vw, 3.75rem); line-height: 1.05; max-width: 720px; margin: 0 0 .85rem; }
+.main-header p { color: var(--muted); font-size: 1rem; line-height: 1.65; max-width: 610px; margin: 0; }
+.admin-page-header { padding: 1rem 0 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); color: var(--brand); font-size: .85rem; font-weight: 700; }
+
+.stTabs [data-baseweb="tab-list"] { gap: .3rem; border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; }
+.stTabs [data-baseweb="tab"] { color: var(--muted); font-weight: 600; padding: .75rem 1.15rem; }
+.stTabs [data-baseweb="tab"]:hover { color: var(--text); background: var(--elevated); }
+.stTabs [aria-selected="true"] { color: var(--text) !important; background: transparent; }
+.stTabs [data-baseweb="tab-highlight"] { background: var(--brand); }
+.stTabs [data-baseweb="tab-border"] { background: var(--line); }
+[data-testid="stHorizontalBlock"]:has(.stTextInput):has(.stFormSubmitButton) { align-items: flex-end; }
+.stTextInput input, .stSelectbox [data-baseweb="select"] > div {
+  min-height: 44px;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+.stTextInput input::placeholder { color: #8e8e93 !important; }
+.stTextInput input:focus { border-color: var(--brand) !important; box-shadow: 0 0 0 2px rgba(220, 211, 196, .2) !important; }
+.stButton > button, .stDownloadButton > button, [data-testid="stFormSubmitButton"] > button {
+  min-height: 44px;
+  border-radius: 10px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  font-weight: 700 !important;
+}
+.stButton > button:hover, .stDownloadButton > button:hover { border-color: var(--brand) !important; }
+.stButton > button[kind="primary"], .stDownloadButton > button[kind="primary"], [data-testid="stFormSubmitButton"] > button[kind="primary"] {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: var(--ink) !important;
+}
+.stButton > button[kind="primary"] [data-testid="stMarkdownContainer"],
+.stButton > button[kind="primary"] p,
+.stDownloadButton > button[kind="primary"] [data-testid="stMarkdownContainer"],
+.stDownloadButton > button[kind="primary"] p,
+[data-testid="stFormSubmitButton"] > button[kind="primary"] [data-testid="stMarkdownContainer"],
+[data-testid="stFormSubmitButton"] > button[kind="primary"] p { color: var(--ink) !important; }
+.stButton > button[kind="primary"]:hover { background: #eee8de !important; }
+[data-testid="stFormSubmitButton"] > button {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: var(--ink) !important;
+}
+[data-testid="stFormSubmitButton"] > button p { color: var(--ink) !important; }
+
+.clan-card { border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+.clan-card { padding: 1.8rem; margin: 1.5rem 0; border-top: 2px solid var(--brand); }
+.vote-clan-link { display: flex; align-items: center; justify-content: center; min-height: 42px; margin-left: auto; padding: .6rem .85rem; border-radius: 10px; background: var(--brand); color: var(--ink) !important; font-size: .78rem; font-weight: 800; text-align: center; text-decoration: none !important; white-space: nowrap; }
+.vote-clan-link:hover { background: #eee8de; }
+.clan-badge { display: inline-block; color: var(--muted); font-size: .78rem; font-weight: 700; }
+.clan-badge { margin-bottom: 1rem; }
+.clan-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; margin-bottom: .5rem; }
+.clan-heading h2 { flex: 1 1 auto; min-width: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0; overflow-wrap: anywhere; }
+.clan-card p { color: var(--muted); margin: 0 0 1.5rem; }
+.student-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .75rem; }
+.student-detail-item { background: var(--elevated); padding: .85rem 1rem; border-radius: 10px; overflow-wrap: anywhere; }
+.student-detail-item strong { display: block; font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
+.mono-id { font-weight: 700; }
+
+[role="dialog"] { background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: 18px !important; animation: clan-popup-in .28s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes clan-popup-in { from { opacity: 0; translate: 0 18px; scale: .98; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { [role="dialog"] { animation: none; } }
+
+.site-footer { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; color: var(--muted); font-size: .8rem; }
+.site-footer a { color: var(--brand); font-weight: 700; text-decoration: none; }
+
+[data-testid="stMetric"], [data-testid="stExpander"], [data-testid="stFileUploader"] { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .8rem; }
+[data-testid="stMetricLabel"] { color: var(--muted) !important; }
+[data-testid="stMetricValue"] { color: var(--text) !important; }
+
+@media (max-width: 640px) {
+  .block-container { padding: 1rem 1rem 2rem; }
+  .main-header { padding: 1rem 0 1.65rem; }
+  .brand-nav { gap: .75rem; margin-bottom: 1.5rem; }
+  .hero-body { grid-template-columns: 1fr; gap: 1rem; }
+  .brand-project, .brand-divider { display: none; }
+  .nav-link { font-size: .72rem; padding: .55rem .7rem; }
+  .main-header h1 { font-size: 2.3rem; }
+  .clan-card { padding: 1.3rem; }
+  .vote-clan-link { width: 100%; margin-left: 0; }
+  .stTabs [data-baseweb="tab"] { padding: .65rem .8rem; font-size: .85rem; }
+}
+
+@media (max-width: 360px) {
+  .brand-nav { flex-direction: column; align-items: flex-start; }
+}
