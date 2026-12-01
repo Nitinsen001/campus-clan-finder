@@ -111,7 +111,315 @@ def show_clan_dialog(student, enrollment_col):
         f'{year_html}'
         f'</div></div>'
     )
-    st.markdown(card_html, unsafe_allow_html=True)
+    scratch_html = f"""<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: transparent;
+    color: #f7f7f5;
+  }}
+  .scratch-wrap {{
+    position: relative;
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #343438;
+    background: linear-gradient(145deg, #1c1c1e 0%, #141416 100%);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }}
+  .clan-card {{
+    padding: 1.35rem;
+    user-select: text;
+  }}
+  .clan-badge {{
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #111113;
+    background: #dcd3c4;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }}
+  .clan-heading {{
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.65rem;
+  }}
+  .clan-heading h2 {{
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #f7f7f5;
+    margin-right: auto;
+  }}
+  .vote-clan-link {{
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #111113;
+    background: #dcd3c4;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+  }}
+  .vote-clan-link:hover {{ opacity: 0.9; }}
+  .clan-card p {{
+    color: #b8b8bd;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin-bottom: 1rem;
+  }}
+  .student-details {{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }}
+  .student-detail-item {{
+    background: #262629;
+    border: 1px solid #343438;
+    border-radius: 12px;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.85rem;
+    color: #f7f7f5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }}
+  .student-detail-item strong {{
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #b8b8bd;
+  }}
+  .mono-id {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }}
+  #scratchCanvas {{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+    transition: opacity 0.45s ease;
+  }}
+  #scratchCanvas.revealed {{
+    opacity: 0;
+    pointer-events: none;
+  }}
+  #confettiCanvas {{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+  }}
+  .reveal-btn {{
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    z-index: 3;
+    background: rgba(17, 17, 19, 0.72);
+    color: #dcd3c4;
+    border: 1px solid rgba(220, 211, 196, 0.35);
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+  }}
+  .reveal-btn.hidden {{ display: none; }}
+</style>
+</head>
+<body>
+  <div class="scratch-wrap" id="wrap">
+    {card_html}
+    <canvas id="scratchCanvas"></canvas>
+    <canvas id="confettiCanvas"></canvas>
+    <button class="reveal-btn" id="revealBtn" type="button">Tap to reveal</button>
+  </div>
+  <script>
+    const wrap = document.getElementById('wrap');
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    const revealBtn = document.getElementById('revealBtn');
+    let isDrawing = false;
+    let isRevealed = false;
+    let lastPos = null;
+
+    function initCanvas() {{
+      const rect = wrap.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, '#c7bcae');
+      grad.addColorStop(0.5, '#dcd3c4');
+      grad.addColorStop(1, '#a89c8d');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
+      // Subtle diagonal shimmer lines
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.lineWidth = 2;
+      for (let i = -rect.height; i < rect.width + rect.height; i += 22) {{
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + rect.height, rect.height);
+        ctx.stroke();
+      }}
+
+      ctx.fillStyle = '#111113';
+      ctx.font = '800 18px "Bricolage Grotesque", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('✨ HAVEAPICK ✨', rect.width / 2, rect.height / 2 - 8);
+      ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = 'rgba(17, 17, 19, 0.72)';
+      ctx.fillText('Swipe or drag across the card', rect.width / 2, rect.height / 2 + 18);
+    }}
+
+    function launchConfetti() {{
+      const cCanvas = document.getElementById('confettiCanvas');
+      const cCtx = cCanvas.getContext('2d');
+      const rect = wrap.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      cCanvas.width = rect.width * dpr;
+      cCanvas.height = rect.height * dpr;
+      cCtx.scale(dpr, dpr);
+
+      const colors = ['#dcd3c4', '#ffd166', '#06d6a0', '#ef476f', '#118ab2', '#ffffff'];
+      const particles = Array.from({{ length: 75 }}, () => ({{
+        x: rect.width / 2 + (Math.random() - 0.5) * 60,
+        y: rect.height / 2 + (Math.random() - 0.5) * 30,
+        vx: (Math.random() - 0.5) * 11,
+        vy: (Math.random() - 0.85) * 10 - 2,
+        size: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.25,
+        life: 1
+      }}));
+
+      function tick() {{
+        cCtx.clearRect(0, 0, rect.width, rect.height);
+        let alive = false;
+        for (const p of particles) {{
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.vx *= 0.985;
+          p.rot += p.vRot;
+          p.life -= 0.014;
+          if (p.life > 0) {{
+            alive = true;
+            cCtx.save();
+            cCtx.globalAlpha = Math.max(0, p.life);
+            cCtx.translate(p.x, p.y);
+            cCtx.rotate(p.rot);
+            cCtx.fillStyle = p.color;
+            cCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+            cCtx.restore();
+          }}
+        }}
+        if (alive) requestAnimationFrame(tick);
+        else cCtx.clearRect(0, 0, rect.width, rect.height);
+      }}
+      requestAnimationFrame(tick);
+    }}
+
+    function revealAll() {{
+      if (isRevealed) return;
+      isRevealed = true;
+      revealBtn.classList.add('hidden');
+      launchConfetti();
+
+      // Smooth animated wipe-out + complete clear
+      let radius = 30;
+      const maxRadius = Math.hypot(canvas.clientWidth, canvas.clientHeight);
+      const cx = canvas.clientWidth / 2;
+      const cy = canvas.clientHeight / 2;
+      function animateWipe() {{
+        radius += Math.max(28, radius * 0.22);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        if (radius < maxRadius) {{
+          requestAnimationFrame(animateWipe);
+        }} else {{
+          ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+          canvas.classList.add('revealed');
+        }}
+      }}
+      requestAnimationFrame(animateWipe);
+    }}
+
+    function scratch(x, y) {{
+      if (isRevealed) return;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 72;
+      ctx.beginPath();
+      if (lastPos) {{
+        ctx.moveTo(lastPos.x, lastPos.y);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      }} else {{
+        ctx.arc(x, y, 36, 0, Math.PI * 2);
+        ctx.fill();
+      }}
+      lastPos = {{ x, y }};
+      checkProgress();
+    }}
+
+    let checkTick = 0;
+    function checkProgress() {{
+      if (++checkTick % 6 !== 0) return;
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let transparent = 0;
+      const step = 16;
+      for (let i = 3; i < pixels.length; i += 4 * step) {{
+        if (pixels[i] < 128) transparent++;
+      }}
+      if (transparent / (pixels.length / (4 * step)) >= 0.15) {{
+        revealAll();
+      }}
+    }}
+
+    function getPos(e) {{
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches ? e.touches[0] : e;
+      return {{ x: touch.clientX - rect.left, y: touch.clientY - rect.top }};
+    }}
+
+    canvas.addEventListener('mousedown', (e) => {{ isDrawing = true; lastPos = null; const p = getPos(e); scratch(p.x, p.y); }});
+    window.addEventListener('mouseup', () => {{ isDrawing = false; lastPos = null; }});
+    canvas.addEventListener('mousemove', (e) => {{ if (isDrawing) {{ const p = getPos(e); scratch(p.x, p.y); }} }});
+
+    canvas.addEventListener('touchstart', (e) => {{ isDrawing = true; lastPos = null; const p = getPos(e); scratch(p.x, p.y); }}, {{ passive: true }});
+    canvas.addEventListener('touchend', () => {{ isDrawing = false; lastPos = null; }});
+    canvas.addEventListener('touchmove', (e) => {{ if (isDrawing) {{ const p = getPos(e); scratch(p.x, p.y); }} }}, {{ passive: true }});
+
+    revealBtn.addEventListener('click', revealAll);
+    initCanvas();
+  </script>
+</body>
+</html>"""
+    st.components.v1.html(scratch_html, height=340)
 
     db = st.session_state.db
     dept_col = next((c for c in db.columns if "dept" in c.lower() or "branch" in c.lower()), None)
