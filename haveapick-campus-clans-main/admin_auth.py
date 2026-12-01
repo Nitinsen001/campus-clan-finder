@@ -39,6 +39,13 @@ def verify_password(password: str, encoded: str) -> bool:
 def load_admin_config(path: Path = CONFIG_FILE) -> dict | None:
     cloud_username = os.environ.get("ADMIN_USERNAME", "").strip()
     cloud_hash = os.environ.get("ADMIN_PASSWORD_HASH", "")
+    if not (cloud_username and cloud_hash):
+        try:
+            import streamlit as st
+            cloud_username = str(st.secrets.get("ADMIN_USERNAME", "")).strip()
+            cloud_hash = str(st.secrets.get("ADMIN_PASSWORD_HASH", ""))
+        except Exception:
+            pass
     if cloud_username and cloud_hash.startswith("pbkdf2_sha256$"):
         return {"username": cloud_username, "password_hash": cloud_hash}
     try:

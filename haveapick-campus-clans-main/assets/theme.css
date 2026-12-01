@@ -17,9 +17,38 @@ html, body, [class*="css"], [data-testid="stApp"] {
 }
 
 .stApp { background: var(--canvas); }
-header[data-testid="stHeader"] { display: none; }
+header[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"],
+[data-testid="manage-app-button"],
+.viewerBadge_container__r5tak,
+.viewerBadge_link__qRIco,
+[class*="viewerBadge"] {
+  display: none !important;
+  visibility: hidden !important;
+}
 #MainMenu, footer, [data-testid="stHeaderActionElements"] { visibility: hidden; }
 .block-container { max-width: 1100px; padding-top: 2rem; padding-bottom: 3rem; }
+
+/* User-friendly touch targets & form polish */
+[data-testid="stForm"] {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+[data-testid="stTextInput"] input,
+[data-testid="stSelectbox"] > div > div {
+  min-height: 44px;
+  border-radius: 10px;
+}
+.stButton > button,
+[data-testid="stFormSubmitButton"] > button {
+  min-height: 44px;
+  border-radius: 10px;
+  font-weight: 700;
+}
 h1, h2, h3, h4 { font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; color: var(--text); letter-spacing: -0.035em; }
 h1 a, h2 a, h3 a, h4 a { display: none; }
 p, label, [data-testid="stMarkdownContainer"] { color: var(--text); }

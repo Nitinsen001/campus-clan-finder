@@ -126,14 +126,10 @@ def render_student_page():
     # Header
     st.markdown(f"""
     <div class="main-header">
-        <div class="brand-nav">
-            <div class="brand-lockup"><span class="brand-mark"><img src="data:image/svg+xml;base64,{BRAND_MARK}" alt="" /></span><span class="brand-name">HAVEAPICK</span><span class="brand-divider"></span><span class="brand-project">Campus Clans</span></div>
-            <a class="nav-link" href="{PROMO_URL}" target="_blank" rel="noopener noreferrer" aria-label="Explore HAVEAPICK in a new tab">Explore HAVEAPICK ↗</a>
-        </div>
         <div class="hero-body">
             <div class="hero-copy">
                 <div class="header-kicker">Your campus. Your clan.</div>
-                <h1>Find where you belong.</h1>
+                <h1>VIHANGAM - 2K26</h1>
                 <p>Enter your enrollment number to reveal your clan and meet the students on your side.</p>
             </div>
             <img class="hero-art" src="data:image/webp;base64,{MASCOT_ART}" alt="HAVEAPICK hooded mascot with silver wordmark" />
